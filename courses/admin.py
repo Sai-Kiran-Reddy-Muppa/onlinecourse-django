@@ -2,15 +2,14 @@ from django.contrib import admin
 from .models import (
     Course,
     Lesson,
-    Instructor,
-    Learner,
     Question,
     Choice,
+    Instructor,
+    Learner,
     Submission,
-    Enrollment
 )
 
-# ---------- Inline classes ----------
+# ---------- Inlines ----------
 class ChoiceInline(admin.TabularInline):
     model = Choice
     extra = 2
@@ -18,47 +17,37 @@ class ChoiceInline(admin.TabularInline):
 
 class QuestionInline(admin.TabularInline):
     model = Question
-    extra = 1
+    extra = 2
 
 
-# ---------- Admin classes ----------
-@admin.register(Course)
-class CourseAdmin(admin.ModelAdmin):
-    list_display = ('name',)
-    inlines = [QuestionInline]
-
-
-@admin.register(Question)
-class QuestionAdmin(admin.ModelAdmin):
-    list_display = ('question_text',)
-    inlines = [ChoiceInline]
-
-
-@admin.register(Choice)
-class ChoiceAdmin(admin.ModelAdmin):
-    list_display = ('choice_text', 'is_correct')
-
-
-@admin.register(Lesson)
+# ---------- Admin Classes ----------
 class LessonAdmin(admin.ModelAdmin):
     list_display = ('title',)
 
 
-@admin.register(Instructor)
+class QuestionAdmin(admin.ModelAdmin):
+    inlines = [ChoiceInline]
+    list_display = ('text', 'grade')
+
+
+class CourseAdmin(admin.ModelAdmin):
+    inlines = [QuestionInline]
+    list_display = ('name',)
+
+
 class InstructorAdmin(admin.ModelAdmin):
-    list_display = ('user',)
+    list_display = ('first_name', 'last_name')
 
 
-@admin.register(Learner)
 class LearnerAdmin(admin.ModelAdmin):
-    list_display = ('user',)
+    list_display = ('first_name', 'last_name')
 
 
-@admin.register(Enrollment)
-class EnrollmentAdmin(admin.ModelAdmin):
-    list_display = ('user', 'course')
-
-
-@admin.register(Submission)
-class SubmissionAdmin(admin.ModelAdmin):
-    list_display = ('enrollment',)
+# ---------- Register ----------
+admin.site.register(Course, CourseAdmin)
+admin.site.register(Lesson, LessonAdmin)
+admin.site.register(Question, QuestionAdmin)
+admin.site.register(Choice)
+admin.site.register(Instructor, InstructorAdmin)
+admin.site.register(Learner, LearnerAdmin)
+admin.site.register(Submission)

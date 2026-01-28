@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Course, Question, Choice, Submission, Enrollment
 
+
 @login_required
 def submit(request, course_id):
     course = get_object_or_404(Course, pk=course_id)
@@ -23,6 +24,7 @@ def submit(request, course_id):
         submission_id=submission.id
     )
 
+
 @login_required
 def show_exam_result(request, course_id, submission_id):
     submission = get_object_or_404(Submission, pk=submission_id)
@@ -31,7 +33,7 @@ def show_exam_result(request, course_id, submission_id):
         'course': submission.enrollment.course,
         'score': submission.get_score(),
         'total': submission.get_total_score(),
-        'submission': submission
+        'submission': submission,
     }
 
     return render(request, 'courses/exam_result.html', context)
